@@ -304,8 +304,6 @@ document.addEventListener('DOMContentLoaded', () => {
         donateTabs.forEach(t => t.classList.remove('active'));
         tab.classList.add('active');
         const target = tab.dataset.tab;
-        /* the form card that matches the open tab carries the red top rule */
-        document.querySelectorAll('.give-card').forEach(c => c.classList.toggle('is-match', c.dataset.give === target));
         document.querySelectorAll('.donate-panel').forEach(panel => {
           panel.hidden = panel.dataset.panel !== target;
         });
