@@ -508,24 +508,32 @@ body::after{
 .donate-table--value tbody td:first-child{ font-weight:600; }
 .donate-table--value tbody td.sum{ color:var(--crimson); font-weight:700; }
 .value-method{ margin:18px 0 0; font-size:.78rem; line-height:1.65; color:var(--ink-3); }
-.donor-type-toggle{ display:flex; gap:10px; }
-.donor-type-btn{
-  flex:1; padding:12px; border-radius:2px; border:1px solid var(--hair-2); background:rgba(255,255,255,.4);
-  color:var(--ink-2); font-family:var(--font-display); font-weight:700; font-size:1rem; letter-spacing:.06em; cursor:pointer; transition:all .3s var(--ease);
+/* register-interest cards: one per giving type, the whole card is the link */
+.give-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:22px; max-width:760px; margin:0 auto; }
+.give-card{ padding:32px 28px 34px; text-align:center; display:flex; flex-direction:column; align-items:center; }
+.give-card.is-match::before{ transform:scaleX(1); }
+.give-icon{ width:50px; height:50px; display:grid; place-items:center; margin-bottom:16px; border:1px solid var(--crimson); border-radius:2px; color:var(--crimson); transition:background-color .3s var(--ease), color .3s var(--ease); }
+.give-card:hover .give-icon{ background:var(--crimson); color:#f9f7f5; }
+.give-card h3{ font-size:1.4rem; margin:0; color:var(--ink); }
+.give-link{ display:inline-block; margin-top:24px; }
+/* stretched link: the whole card opens the form (the link itself never transforms, so the overlay keeps the card as its frame) */
+.give-link::after{ content:''; position:absolute; inset:0; z-index:2; }
+.give-btn{
+  display:inline-flex; align-items:center; gap:10px; padding:14px 26px;
+  background:var(--crimson); color:#f9f7f5; border:1px solid var(--crimson); border-radius:2px;
+  font-family:var(--font-display); font-weight:700; font-size:.86rem; letter-spacing:.14em; text-transform:uppercase;
+  box-shadow:0 12px 24px -16px rgba(156,35,39,.75);
+  transition:background-color .3s var(--ease), border-color .3s var(--ease), transform .3s var(--ease), box-shadow .3s var(--ease);
 }
-.donor-type-btn:hover{ border-color:var(--crimson); color:var(--ink); }
-.donor-type-btn.active{ color:#f9f7f5; background:var(--crimson); border-color:var(--crimson); }
-.tier-options{ display:flex; gap:10px; flex-wrap:wrap; }
-.tier-chip{
-  flex:1; min-width:110px; padding:13px 10px; border-radius:2px; border:1px solid var(--hair-2);
-  background:rgba(255,255,255,.4); color:var(--ink-2); font-family:var(--font-display); font-weight:700; font-size:.98rem; letter-spacing:.04em; text-align:center;
-  cursor:pointer; transition:all .3s var(--ease);
-  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; line-height:1.25;
+.give-card{ cursor:pointer; }
+.give-arrow{ transition:transform .3s var(--ease); }
+.give-card:hover .give-btn, .give-link:focus-visible .give-btn{ background:#7e1b1f; border-color:#7e1b1f; transform:translateY(-2px); box-shadow:0 16px 28px -16px rgba(126,27,31,.8); }
+.give-card:hover .give-arrow, .give-link:focus-visible .give-arrow{ transform:translate(2px,-2px); }
+.give-link:focus-visible{ outline:2px solid var(--crimson); outline-offset:4px; }
+@media (max-width:720px){
+  .give-grid{ grid-template-columns:1fr; gap:16px; max-width:460px; }
+  .give-card{ padding:26px 20px 28px; }
 }
-.tier-name{ font-size:1.04rem; letter-spacing:.06em; }
-.tier-amount{ font-size:.92rem; font-weight:600; letter-spacing:.05em; opacity:.88; }
-.tier-chip:hover{ border-color:var(--crimson); color:var(--ink); }
-.tier-chip.active{ color:#f9f7f5; background:var(--crimson); border-color:var(--crimson); }
 
 /* ============================================================== OUTLOOK === */
 .outlook-section{

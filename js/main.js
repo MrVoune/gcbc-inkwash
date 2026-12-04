@@ -296,7 +296,7 @@ document.addEventListener('DOMContentLoaded', () => {
     updateTimelineProgress();
   }
 
-  /* ---------- donate page: tier tabs + donor type toggle ---------- */
+  /* ---------- donate page: package tabs ---------- */
   const donateTabs = document.querySelectorAll('.donate-tab');
   if (donateTabs.length) {
     donateTabs.forEach(tab => {
@@ -304,6 +304,8 @@ document.addEventListener('DOMContentLoaded', () => {
         donateTabs.forEach(t => t.classList.remove('active'));
         tab.classList.add('active');
         const target = tab.dataset.tab;
+        /* the form card that matches the open tab carries the red top rule */
+        document.querySelectorAll('.give-card').forEach(c => c.classList.toggle('is-match', c.dataset.give === target));
         document.querySelectorAll('.donate-panel').forEach(panel => {
           panel.hidden = panel.dataset.panel !== target;
         });
@@ -320,55 +322,6 @@ document.addEventListener('DOMContentLoaded', () => {
       d.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   });
-
-  const donorTypeBtns = document.querySelectorAll('.donor-type-btn');
-  if (donorTypeBtns.length) {
-    const nameLabel = document.getElementById('donate-name-label');
-    const nameInput = document.getElementById('donate-name');
-    const tierOptionsEl = document.getElementById('donate-tier-options');
-    const tierInput = document.getElementById('donate-tier');
-    const donorTypeField = document.querySelector('input[name="donor_type"]');
-    const tiers = {
-      /* lowest tier first and pre-selected, as before; the tables above follow the package PDFs (highest first) */
-      individual: [
-        { value: 'Pathfinder ($500)', name: 'Pathfinder', amount: '$500' },
-        { value: 'Advocate ($1,500)', name: 'Advocate', amount: '$1,500' },
-        { value: 'Ambassador ($3,000)', name: 'Ambassador', amount: '$3,000' }
-      ],
-      corporate: [
-        { value: 'Silver ($3,000)', name: 'Silver', amount: '$3,000' },
-        { value: 'Gold ($5,000)', name: 'Gold', amount: '$5,000' },
-        { value: 'Platinum ($8,000)', name: 'Platinum', amount: '$8,000' },
-        { value: 'In Kind (Products)', name: 'In Kind', amount: 'Products' }
-      ]
-    };
-    const renderTiers = (type) => {
-      if (!tierOptionsEl) return;
-      tierOptionsEl.innerHTML = tiers[type].map((t, i) =>
-        /* tier name on the first line, amount on the second (individual gifts are just an amount) */
-        `<button type="button" class="tier-chip${i === 0 ? ' active' : ''}" data-value="${t.value}">${t.name ? `<span class="tier-name">${t.name}</span>` : ''}<span class="tier-amount">${t.amount}</span></button>`
-      ).join('');
-      if (tierInput) tierInput.value = tiers[type][0].value;
-      tierOptionsEl.querySelectorAll('.tier-chip').forEach(chip => {
-        chip.addEventListener('click', () => {
-          tierOptionsEl.querySelectorAll('.tier-chip').forEach(c => c.classList.remove('active'));
-          chip.classList.add('active');
-          if (tierInput) tierInput.value = chip.dataset.value;
-        });
-      });
-    };
-    const applyDonorType = (type) => {
-      donorTypeBtns.forEach(b => b.classList.toggle('active', b.dataset.donorType === type));
-      if (donorTypeField) donorTypeField.value = type === 'individual' ? 'Individual' : 'Corporate';
-      if (nameLabel) nameLabel.textContent = type === 'individual' ? 'Donor Name' : 'Company Name';
-      if (nameInput) nameInput.placeholder = type === 'individual' ? 'Your full name' : 'Company name';
-      renderTiers(type);
-    };
-    donorTypeBtns.forEach(btn => {
-      btn.addEventListener('click', () => applyDonorType(btn.dataset.donorType));
-    });
-    applyDonorType('corporate');
-  }
 
   /* ---------- page transitions ---------- */
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
