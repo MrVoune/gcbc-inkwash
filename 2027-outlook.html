@@ -10,7 +10,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="css/styles.css?v=57">
+<link rel="stylesheet" href="css/styles.css?v=59">
 </head>
 <body>
 
@@ -88,46 +88,15 @@
 
 <section class="section-tight">
   <div class="container">
-    <div class="section-head reveal" style="margin-bottom:28px;">
+    <div class="section-head reveal" style="margin-bottom:0;">
       <span class="eyebrow">Help Us Build the Lineup</span>
       <h2 class="section-title" style="font-size:clamp(1.6rem,3vw,2.2rem);">Recommend a 2027 Speaker</h2>
       <p class="section-sub">Know someone who should be on stage next year? Tell us who they are.</p>
     </div>
-    <div class="paper-card form-card reveal-scale" style="max-width:680px;">
-      <form class="gcbc-form" action="https://formspree.io/f/mljgylny" method="POST">
-        <input type="hidden" name="_subject" value="New GCBC 2027 speaker recommendation">
-        <div class="field">
-          <label for="rec-name">Speaker Name</label>
-          <input type="text" id="rec-name" name="speaker_name" placeholder="Full name" required>
-        </div>
-        <div class="field">
-          <label for="rec-company">Current Company</label>
-          <input type="text" id="rec-company" name="speaker_company" placeholder="Company name" required>
-        </div>
-        <div class="field">
-          <label for="rec-title">Current Title</label>
-          <input type="text" id="rec-title" name="speaker_title" placeholder="Job title" required>
-        </div>
-        <div class="field">
-          <label for="rec-contact">Contact Info</label>
-          <input type="text" id="rec-contact" name="speaker_contact" placeholder="Phone or email" required>
-        </div>
-        <div class="field">
-          <label for="rec-reason">Reason for Recommendation</label>
-          <textarea id="rec-reason" name="reason" rows="4" placeholder="Why would they be a great fit for GCBC 2027?" required></textarea>
-        </div>
-        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">
-          Submit Recommendation
-        </button>
-        <div class="form-error">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
-          Something went wrong — please try again or email us directly.
-        </div>
-        <div class="form-success">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>
-          Thanks for the recommendation!
-        </div>
-      </form>
+    <div class="section-cta reveal">
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSf-ALdgvKX8IjdyXOTn7MPkkoVAQOkJt0yFf1MmBT3QpY1nrg/viewform?usp=header" class="btn btn-primary btn-ext" target="_blank" rel="noopener noreferrer" aria-label="Recommend a Speaker (opens in a new tab)">Recommend a Speaker
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+      </a>
     </div>
   </div>
 </section>

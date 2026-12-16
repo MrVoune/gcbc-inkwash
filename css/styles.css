@@ -188,6 +188,7 @@ body::after{
 }
 .btn svg{ transition:transform .3s var(--ease); }
 .btn:hover svg{ transform:translateX(3px); }
+.btn-ext:hover svg{ transform:translate(2px,-2px); }   /* diagonal arrow: nudge along its own direction */
 .btn-primary{
   background:var(--crimson); color:#f9f7f5; border-color:var(--crimson);
   box-shadow:0 12px 24px -16px rgba(156,35,39,.75);
@@ -199,6 +200,7 @@ body::after{
 
 /* a centred call-to-action row under a section's content */
 .section-cta{ display:flex; justify-content:center; margin-top:clamp(26px,3.2vw,38px); }
+@media (max-width:360px){ .section-cta .btn{ padding:14px 20px; letter-spacing:.1em; } }   /* keep the label on one line on the narrowest phones */
 
 /* =============================================================== HERO ==== */
 .hero{ position:relative; z-index:1; overflow:hidden; --art-shift:max(0px, calc((1280px - 100vw) * .28)); }
