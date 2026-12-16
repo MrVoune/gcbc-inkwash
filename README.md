@@ -32,8 +32,8 @@ Then open http://localhost:8097.
 
 ## Artwork
 
-- `assets/img/hero/inkwash-skyline.webp` — homepage hero (text and seal removed from the original poster, bridge cable kept, paper re-balanced from cream to bright neutral white, mist lightened).
-- `assets/img/hero/inkwash-banner.webp` — same art with the cable removed, used behind inner-page headers.
+- `assets/img/hero/inkwash-skyline.webp` — homepage hero (the Dec 2026 revised skyline art; the cream paper is re-toned to the page ground `#f8f8f6` by dividing out the art's own paper colour, so the red / slate / mauve pigments keep their strength and the paper grain stays).
+- `assets/img/hero/inkwash-banner.webp` — same file as the hero (the revised art has no bridge cable), used behind inner-page headers.
 - `design/reference-poster.webp` — the original reference poster.
 
 ## Structure

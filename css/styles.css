@@ -872,7 +872,7 @@ body::after{
 .page-hero{ position:relative; z-index:1; padding:calc(var(--nav-h) + 76px) 0 70px; text-align:center; overflow:hidden; }
 .page-hero::before{
   content:''; position:absolute; left:0; right:0; bottom:0; height:78%; z-index:-1; pointer-events:none; opacity:.55;
-  background:url("../assets/img/hero/inkwash-banner.webp") center 46%/cover no-repeat;
+  background:url("../assets/img/hero/inkwash-banner.webp?v=2") center 46%/cover no-repeat;
   -webkit-mask-image:linear-gradient(180deg, transparent 0, #000 40%, #000 72%, transparent 100%);
   mask-image:linear-gradient(180deg, transparent 0, #000 40%, #000 72%, transparent 100%);
 }
