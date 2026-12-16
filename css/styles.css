@@ -197,6 +197,9 @@ body::after{
 .btn-ghost:hover{ background:var(--ink); color:var(--paper); transform:translateY(-2px); }
 .btn:disabled{ opacity:.6; cursor:progress; }
 
+/* a centred call-to-action row under a section's content */
+.section-cta{ display:flex; justify-content:center; margin-top:clamp(26px,3.2vw,38px); }
+
 /* =============================================================== HERO ==== */
 .hero{ position:relative; z-index:1; overflow:hidden; --art-shift:max(0px, calc((1280px - 100vw) * .28)); }
 .hero-stage{
