@@ -221,7 +221,6 @@ body::after{
   font-family:var(--font-display); font-size:clamp(.7rem,.95vw,.84rem); font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:var(--rust);
   animation:fadeUp .8s var(--ease) both; animation-delay:.05s;
 }
-.hero-eyebrow .dot{ width:6px; height:6px; background:var(--crimson); transform:rotate(45deg); flex:none; }
 .hero-title{
   font-size:clamp(1.9rem, 3.7vw, 4rem); font-weight:700; letter-spacing:-0.02em; line-height:1.06;
   margin-bottom:clamp(8px,1vw,14px); color:var(--ink);
@@ -305,7 +304,10 @@ body::after{
 .hero-meta .pill-link:hover .pill-link-icon{ opacity:1; transform:translate(1px,-1px); }
 
 .hero-desc{ color:var(--ink-2); font-size:1.05rem; max-width:680px; margin:0 auto 34px; }
-.hero-cta{ display:flex; justify-content:center; gap:16px; flex-wrap:wrap; animation:fadeUp .8s var(--ease) both; animation-delay:.4s; }
+/* the two hero buttons always share one width (the wider label sets it): side by side on desktop, stacked on phones */
+.hero-cta{ display:grid; grid-auto-flow:column; grid-auto-columns:1fr; width:max-content; max-width:100%; margin:0 auto; gap:16px; animation:fadeUp .8s var(--ease) both; animation-delay:.4s; }
+.hero-cta .btn{ justify-content:center; }
+@media (max-width:560px){ .hero-cta{ grid-auto-flow:row; grid-auto-columns:auto; } }
 
 .scroll-cue{
   position:absolute; left:50%; bottom:22px; transform:translateX(-50%); z-index:2;
